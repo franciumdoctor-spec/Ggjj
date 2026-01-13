@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>QUEEN BEE AI</title>
+    <!-- Other metadata goes here -->
+</head>
+<body>
+    <!-- Visible page content goes here -->
+    <h1>QUEEN BEE AI</h1>
+</body>
+</html>
+<style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+    }
+    .container {
+      padding: 40px 20px;
+    }
+    .logo img {
+      width: 60px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .box {
+      box-shadow: 0 0 5px gold, 0 0 9px maroon;
+      background-color: #222;
+      border-radius: 12px;
+      margin: 10px auto;
+      padding: 20px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .signal.up {
+      background-color: #0f0;
+      color: #ffffff;
+    }
+    .signal.down {
+      background-color: #f44336;
+      color: #ffffff;
+    }
+    .signal {
+      background-color: #000000;
+      color: #ffffff;
+    }
+    .cyan {
+      background-color: #d41200;
+      color: #ffffff;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .cyan.disabled {
+      background-color: #d41200;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .yellow {
+      background-color: #000;
+      color: #ffffff;
+      font-size: 1px;
+    }
+    .label {
+      font-size: 14px;
+      color: #bbb;
+    }
+    h2 {
+      margin: 0 0 10px 0;
+    }
+    select {
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      border-radius: 8px;
+    }
+  
+    body {
+        background-image: url('images/background.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    </style>
+<title> QUEEN BEE AI </title>
+<div class="box">
+<div class="label">ASSET</div>
+<select id="assetSelect">
+<option value="EUR/USD">EUR/USD</option>
+<option value="GBP/USD">GBP/USD</option>
+<option value="USD/JPY">USD/JPY</option>
+<option value="USD/BRL(OTC)">USD/BRL(OTC)</option>
+<option value="USD/BDT(OTC)">USD/BDT(OTC)</option>
+<option value="USD/MXN(OTC)">USD/MXN(OTC)</option>
+<option value="USD/TRY(OTC)">USD/TRY(OTC)</option>
+<option value="USD/PKR(OTC)">USD/PKR(OTC)</option>
+<option value="USD/INR(OTC)">USD/INR(OTC)</option>
+<option value="USD/IDR(OTC)">USD/IDR(OTC)</option>
+<option value="USD/DZD(OTC)">USD/DZD(OTC)</option>
+<option value="USD/EGP(OTC)">USD/EGP(OTC)</option>
+<option value="USD/ARS(OTC)">USD/ARS(OTC)</option>
+<option value="USD/PHP(OTC)">USD/PHP(OTC)</option>
+<option value="NZD/CHF(OTC)">NZD/CHF(OTC)</option>
+<option value="NZD/CAD(OTC)">NZD/CAD(OTC)</option>
+<option value="USD/NGN(OTC)">USD/NGN(OTC)</option>
+<option value="GOLD(OTC)">GOLD(OTC)</option>
+<option value="ASIA COMPOSITE INDEX ">ASIA COMPOSITE INDEX</option>
+<option value="BITCOIN(OTC)">BITCOIN(OTC)</option>
+<option value="CRYPTO COMPOSITE INDEX ">CRYPTO COMPOSITE INDEX</option>
+<option value="COMPOUND INDEX ">COMPOUND  INDEX</option>
+<option value="AUD/USD (OTC)">AUD/USD (OTC)</option>
+<option value="EUR/USD (OTC)">EUR/USD (OTC)</option>
+<option value="USD/CAD (OTC)">USD/CAD (OTC)</option>
+<option value="CHF/JPY (OTC)">CHF/JPY (OTC)</option>
+<option value="GBP/JPY (OTC)">GBP/JPY (OTC)</option>
+<option value="EUR/CAD (OTC)">EUR/CAD (OTC)</option>
+<option value="USD/JPY (OTC)">USD/JPY (OTC)</option>
+<option value="GBP/USD (OTC)">GBP/USD (OTC)</option>
+<option value="USD/JPY (OTC)">USD/JPY (OTC)</option>
+<option value="NZD/USD (OTC)">NZD/USD (OTC)</option>
+<option value="CRYPTO IDX">CRYPTO IDX</option></select>
+</div>
+<div class="box signal" id="signalBox">
+<div class="label" id="signalLabel">SIGNAL</div>
+<h2 id="signalText">--</h2>
+</div>
+<div class="box yellow">
+<span id="countdown" style="font-weight: bold; font-size: 30px;">1:00</span> ⏱️
+    </div>
+<div class="box cyan" id="getSignalButton">
+<div class="label">ACTION</div>
+<h2 id="getSignalText">GET SIGNAL</h2>
+</div>
+<div class="box" style="background:#000; border:none;">
+<a href="https://t.me/DrFrancium" style="color:#C0C0C0; text-decoration:none; font-size:20px;" target="_blank">
+        👉 FATHER - @DRFRANCIUM
+      </a>
+<div style="margin-top:1px;">
+</div>
+</div>
+<audio id="beep" preload="auto" src="https://www.soundjay.com/button/sounds/beep-07.mp3"></audio>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const btn = document.getElementById("getSignalButton");
+      const signalText = document.getElementById("signalText");
+      const signalLabel = document.getElementById("signalLabel");
+      const signalBox = document.getElementById("signalBox");
+      const countdown = document.getElementById("countdown");
+      const getSignalText = document.getElementById("getSignalText");
+      const beep = document.getElementById("beep");
+
+      let intervalId;
+      let timer = 60;
+      let isRunning = false;
+
+      function startTimer() {
+        clearInterval(intervalId);
+        timer = 60;
+        intervalId = setInterval(() => {
+          if (timer <= 0) {
+            clearInterval(intervalId);
+            countdown.textContent = "1:00";
+            isRunning = false;
+            btn.classList.remove("disabled");
+            return;
+          }
+          const min = Math.floor(timer / 60);
+          const sec = timer % 60;
+          countdown.textContent = `${min}:${sec < 10 ? "0" : ""}${sec}`;
+          timer--;
+        }, 1000);
+      }
+
+      function startSignal() {
+        if (isRunning) return;
+        isRunning = true;
+        btn.classList.add("disabled");
+        getSignalText.textContent = "Analyzing...";
+        signalText.textContent = "--";
+        signalLabel.textContent = "SIGNAL";
+        signalBox.className = "box signal";
+
+        setTimeout(() => {
+          const direction = Math.random() > 0.5 ? "UP" : "DOWN";
+          signalText.textContent = direction;
+          signalLabel.textContent = "SIGNAL: " + direction;
+          signalBox.className = "box signal " + (direction === "UP" ? "up" : "down");
+          getSignalText.textContent = "GET SIGNAL";
+          beep.play();
+          startTimer();
+        }, 3000);
+      }
+
+      btn.addEventListener("click", startSignal);
+    });
+  </script>
+</body>
+</html>
